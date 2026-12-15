@@ -1,0 +1,2 @@
+@model IEnumerable<ApplicationUser>
+@{ViewData["Title"]="Customers";}<div class="container section-pad"><h1 class="section-title">Customers</h1><div class="table-responsive"><table class="table"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th></tr></thead><tbody>@foreach(var u in Model){<tr><td>@u.FullName</td><td>@u.Email</td><td>@u.PhoneNumber</td><td>@u.CreatedAt.ToShortDateString()</td></tr>}</tbody></table></div></div>

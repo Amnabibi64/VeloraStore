@@ -1,0 +1,2 @@
+@model IEnumerable<Order>
+@{ViewData["Title"]="Order history";}<div class="container section-pad"><h1 class="section-title">Order history</h1>@foreach(var o in Model){<div class="summary-card mb-3"><div class="d-flex justify-content-between"><b>@o.OrderNumber</b><span class="badge bg-dark">@o.Status</span></div><small>@o.CreatedAt.ToLocalTime()</small><ul>@foreach(var i in o.Items){<li>@i.ProductName × @i.Quantity — Rs. @((i.UnitPrice*i.Quantity).ToString("N0"))</li>}</ul><b>Total: Rs. @o.Total.ToString("N0")</b></div>}</div>

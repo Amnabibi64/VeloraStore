@@ -1,0 +1,2 @@
+@model Order
+@{ViewData["Title"]="Order confirmed";}<div class="container section-pad text-center"><div class="success-mark">✓</div><div class="eyebrow">THANK YOU FOR SHOPPING WITH US</div><h1 class="section-title">Your order is placed.</h1><p>Order number: <b>@Model.OrderNumber</b></p><p>Status: @Model.Status · Payment: Cash on Delivery</p><h4>Rs. @Model.Total.ToString("N0")</h4><a class="btn btn-dark mt-3" asp-controller="Profile" asp-action="Orders">View order history</a></div>
