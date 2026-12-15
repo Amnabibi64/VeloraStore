@@ -1,0 +1,6 @@
+using System.ComponentModel.DataAnnotations; using VeloraStore.Models;
+namespace VeloraStore.ViewModels;
+public class RegisterVm{[Required,StringLength(80)]public string FullName{get;set;}="";[Required,EmailAddress]public string Email{get;set;}="";[Required,MinLength(8),DataType(DataType.Password)]public string Password{get;set;}="";[Required,Compare("Password"),DataType(DataType.Password)]public string ConfirmPassword{get;set;}="";}
+public class LoginVm{[Required,EmailAddress]public string Email{get;set;}="";[Required,DataType(DataType.Password)]public string Password{get;set;}="";public bool RememberMe{get;set;}}
+public class ProductVm{public int Id{get;set;}[Required,StringLength(120)]public string Name{get;set;}="";[Required]public string Description{get;set;}="";[Range(0.01,10000000)]public decimal Price{get;set;}[Range(0,100000)]public int Stock{get;set;}[Required]public int CategoryId{get;set;}public string? ImageUrl{get;set;}public IFormFile? ImageFile{get;set;}public bool IsActive{get;set;}=true;}
+public class AddressVm{[Required]public string Recipient{get;set;}="";[Required]public string Line1{get;set;}="";[Required]public string City{get;set;}="";[Required]public string Phone{get;set;}="";}
