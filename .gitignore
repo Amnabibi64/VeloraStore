@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+.env
+appsettings.Development.json
+wwwroot/uploads/*
+!wwwroot/uploads/.gitkeep
+TestResults/
