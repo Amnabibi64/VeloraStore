@@ -1,2 +1,159 @@
-@model IEnumerable<Product>
-@{ViewData["Title"]="Manage products";}<div class="container section-pad"><h1 class="section-title">Products</h1><a class="btn btn-dark mb-3" asp-action="Product">+ Add product</a><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Availability</th><th></th></tr></thead><tbody>@foreach(var p in Model){<tr><td>@p.Name</td><td>@p.Category?.Name</td><td>Rs. @p.Price</td><td>@p.Stock</td><td>@(p.IsActive?"Active":"Hidden")</td><td><a asp-action="Product" asp-route-id="@p.Id">Edit</a> <form asp-action="DeleteProduct" method="post" class="d-inline"><input type="hidden" name="id" value="@p.Id"/><button class="btn btn-link text-danger">Hide</button></form></td></tr>}</tbody></table></div></div>
+@model IEnumerable<VeloraStore.Models.Product>
+
+@{
+    ViewData["Title"] = "Manage Products";
+}
+
+<div class="container section-pad">
+
+    <h1 class="section-title">Manage Products</h1>
+
+    <a asp-controller="Admin"
+       asp-action="Product"
+       class="btn btn-dark mb-3">
+        + Add Product
+    </a>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Availability</th>
+                    <th style="min-width: 250px;">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var p in Model)
+                {
+                    <tr>
+
+                        <td>@p.Name</td>
+
+                        <td>@p.Category?.Name</td>
+
+                        <td>Rs. @p.Price</td>
+
+                        <td>@p.Stock</td>
+
+                        <td>
+                            @if (p.IsActive)
+                            {
+                                <span class="badge bg-success">
+                                    Active
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+                                    Hidden
+                                </span>
+                            }
+                        </td>
+
+                        <td style="white-space: nowrap;">
+
+                            <!-- EDIT -->
+                            <a asp-controller="Admin"
+                               asp-action="Product"
+                               asp-route-id="@p.Id"
+                               class="btn btn-sm btn-primary mb-1">
+                                Edit
+                            </a>
+
+                            <!-- HIDE -->
+                            @if (p.IsActive)
+                            {
+                                <form asp-controller="Admin"
+                                      asp-action="HideProduct"
+                                      method="post"
+                                      class="d-inline">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@p.Id" />
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-warning mb-1">
+                                        Hide
+                                    </button>
+
+                                </form>
+                            }
+                            else
+                            {
+                                <!-- SHOW -->
+                                <form asp-controller="Admin"
+                                      asp-action="ShowProduct"
+                                      method="post"
+                                      class="d-inline">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@p.Id" />
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-success mb-1">
+                                        Show
+                                    </button>
+
+                                </form>
+                            }
+
+                            <!-- DELETE -->
+                            <form asp-controller="Admin"
+                                  asp-action="DeleteProduct"
+                                  method="post"
+                                  class="d-inline"
+                                  onsubmit="return confirm('Are you sure you want to permanently delete this product?');">
+
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@p.Id" />
+
+                                <button type="submit"
+                                        class="btn btn-sm btn-danger mb-1">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
